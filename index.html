@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b6bcb">
+  <meta name="description" content="透析患者が災害時に病院、家族、171、web171へすぐアクセスできる端末内保存型PWAです。">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>透析患者 災害時連絡アプリ</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #ffffff;
+      --text: #17202a;
+      --muted: #5d6d7e;
+      --line: #d8dee6;
+      --primary: #0b6bcb;
+      --primary-dark: #084f95;
+      --danger: #b42318;
+      --danger-dark: #8f1d14;
+      --soft-blue: #eef6ff;
+      --soft-green: #edf8f1;
+      --soft-red: #fff3f1;
+      --soft-gray: #f6f8fa;
+      --focus: #f6c343;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    .app {
+      width: min(100%, 480px);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 18px 16px max(28px, env(safe-area-inset-bottom));
+    }
+
+    header {
+      padding: 10px 0 16px;
+    }
+
+    .eyebrow {
+      margin: 0 0 4px;
+      color: var(--danger);
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 27px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    .note {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .status-card {
+      margin: 8px 0 18px;
+      padding: 16px;
+      border: 2px solid var(--line);
+      border-radius: 8px;
+      background: var(--soft-blue);
+    }
+
+    .status-title {
+      margin: 0 0 8px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .hospital-name {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .hospital-tel {
+      margin: 4px 0 0;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .empty-text {
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .button-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .action-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 64px;
+      padding: 14px 16px;
+      border: 2px solid var(--primary-dark);
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      text-align: center;
+      text-decoration: none;
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.25;
+      box-shadow: 0 2px 0 var(--primary-dark);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .action-button.secondary {
+      background: #ffffff;
+      color: var(--primary-dark);
+    }
+
+    .action-button.emergency {
+      border-color: var(--danger-dark);
+      background: var(--danger);
+      box-shadow: 0 2px 0 var(--danger-dark);
+    }
+
+    .action-button:disabled {
+      border-color: #aeb6bf;
+      background: #eef0f2;
+      color: #69737f;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .action-button:focus-visible,
+    .text-input:focus,
+    textarea:focus {
+      outline: 4px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .message {
+      min-height: 28px;
+      margin: 12px 0 0;
+      color: #1f6f43;
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .message.error {
+      color: var(--danger);
+    }
+
+    .info-section,
+    .form-section {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 2px solid var(--line);
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 22px;
+      line-height: 1.3;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+    }
+
+    .info-row {
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--soft-gray);
+    }
+
+    .info-label {
+      display: block;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .info-value {
+      display: block;
+      margin: 2px 0 0;
+      font-size: 19px;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .text-input,
+    textarea {
+      width: 100%;
+      min-height: 54px;
+      padding: 12px;
+      border: 2px solid #aeb6bf;
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 19px;
+    }
+
+    textarea {
+      min-height: 108px;
+      resize: vertical;
+    }
+
+    .form-actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .privacy {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 8px;
+      background: var(--soft-green);
+      color: #1f6f43;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .offline {
+      display: none;
+      margin: 0 0 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--soft-red);
+      color: var(--danger);
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .offline.is-visible {
+      display: block;
+    }
+
+    @media (max-width: 360px) {
+      .app {
+        padding-inline: 12px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .action-button {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <p class="eyebrow">災害時用</p>
+      <h1>透析患者<br>緊急連絡アプリ</h1>
+      <p class="note">病院・家族・171・web171にすぐアクセスできます。</p>
+    </header>
+
+    <p class="offline" id="offlineMessage">オフラインです。保存済みの情報を表示しています。</p>
+
+    <section class="status-card" aria-label="登録済みの病院情報">
+      <p class="status-title">かかりつけ透析病院</p>
+      <p class="hospital-name" id="hospitalNameDisplay">未登録</p>
+      <p class="hospital-tel" id="hospitalPhoneDisplay">電話番号 未登録</p>
+    </section>
+
+    <nav class="button-grid" aria-label="災害時の操作">
+      <a class="action-button emergency" href="tel:171">災害用伝言ダイヤル 171に電話</a>
+      <a class="action-button secondary" href="https://www.web171.jp/" target="_blank" rel="noopener">web171を開く</a>
+      <a class="action-button" id="callHospitalButton" href="#">病院に電話する</a>
+      <button class="action-button secondary" id="copyHospitalButton" type="button">病院番号をコピー</button>
+      <a class="action-button" id="callFamilyButton" href="#">家族に電話する</a>
+      <button class="action-button secondary" id="showInfoButton" type="button">透析情報を見る</button>
+    </nav>
+
+    <p class="message" id="message" role="status" aria-live="polite"></p>
+
+    <section class="info-section" id="infoSection" aria-label="透析情報">
+      <h2>透析情報</h2>
+      <dl class="info-list">
+        <div class="info-row">
+          <dt class="info-label">透析曜日</dt>
+          <dd class="info-value" id="dialysisDaysDisplay">未登録</dd>
+        </div>
+        <div class="info-row">
+          <dt class="info-label">緊急連絡先1</dt>
+          <dd class="info-value" id="contact1Display">未登録</dd>
+        </div>
+        <div class="info-row">
+          <dt class="info-label">緊急連絡先2</dt>
+          <dd class="info-value" id="contact2Display">未登録</dd>
+        </div>
+        <div class="info-row">
+          <dt class="info-label">メモ</dt>
+          <dd class="info-value" id="memoDisplay">未登録</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="form-section" aria-label="連絡先編集">
+      <h2>連絡先を登録・変更</h2>
+      <form class="form-grid" id="settingsForm">
+        <div class="field">
+          <label for="hospitalName">かかりつけ透析病院名</label>
+          <input class="text-input" id="hospitalName" name="hospitalName" autocomplete="organization">
+        </div>
+
+        <div class="field">
+          <label for="hospitalPhone">病院電話番号</label>
+          <input class="text-input" id="hospitalPhone" name="hospitalPhone" inputmode="tel" autocomplete="tel">
+        </div>
+
+        <div class="field">
+          <label for="contact1Name">緊急連絡先1 名前</label>
+          <input class="text-input" id="contact1Name" name="contact1Name" autocomplete="name">
+        </div>
+
+        <div class="field">
+          <label for="contact1Phone">緊急連絡先1 電話番号</label>
+          <input class="text-input" id="contact1Phone" name="contact1Phone" inputmode="tel" autocomplete="tel">
+        </div>
+
+        <div class="field">
+          <label for="contact2Name">緊急連絡先2 名前</label>
+          <input class="text-input" id="contact2Name" name="contact2Name" autocomplete="name">
+        </div>
+
+        <div class="field">
+          <label for="contact2Phone">緊急連絡先2 電話番号</label>
+          <input class="text-input" id="contact2Phone" name="contact2Phone" inputmode="tel" autocomplete="tel">
+        </div>
+
+        <div class="field">
+          <label for="dialysisDays">透析曜日</label>
+          <input class="text-input" id="dialysisDays" name="dialysisDays" placeholder="例：月・水・金">
+        </div>
+
+        <div class="field">
+          <label for="memo">メモ欄</label>
+          <textarea id="memo" name="memo" placeholder="例：持ち物、薬、避難時の注意など"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button class="action-button" type="submit">この端末に保存する</button>
+          <button class="action-button secondary" id="clearButton" type="button">入力内容を消去</button>
+        </div>
+      </form>
+    </section>
+
+    <p class="privacy">入力した個人情報はlocalStorageで端末内だけに保存します。外部サーバーには送信しません。</p>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "dialysisDisasterContact.v1";
+    const WEB171_URL = "https://www.web171.jp/";
+
+    const defaults = {
+      hospitalName: "",
+      hospitalPhone: "",
+      contact1Name: "",
+      contact1Phone: "",
+      contact2Name: "",
+      contact2Phone: "",
+      dialysisDays: "",
+      memo: ""
+    };
+
+    const form = document.querySelector("#settingsForm");
+    const message = document.querySelector("#message");
+    const offlineMessage = document.querySelector("#offlineMessage");
+    const fields = Object.keys(defaults);
+
+    const displays = {
+      hospitalName: document.querySelector("#hospitalNameDisplay"),
+      hospitalPhone: document.querySelector("#hospitalPhoneDisplay"),
+      dialysisDays: document.querySelector("#dialysisDaysDisplay"),
+      contact1: document.querySelector("#contact1Display"),
+      contact2: document.querySelector("#contact2Display"),
+      memo: document.querySelector("#memoDisplay")
+    };
+
+    const buttons = {
+      callHospital: document.querySelector("#callHospitalButton"),
+      copyHospital: document.querySelector("#copyHospitalButton"),
+      callFamily: document.querySelector("#callFamilyButton"),
+      showInfo: document.querySelector("#showInfoButton"),
+      clear: document.querySelector("#clearButton")
+    };
+
+    function loadData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? { ...defaults, ...JSON.parse(saved) } : { ...defaults };
+      } catch {
+        return { ...defaults };
+      }
+    }
+
+    function saveData(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function cleanPhone(value) {
+      return value.replace(/[^\d+]/g, "");
+    }
+
+    function textOrEmpty(value, fallback = "未登録") {
+      return value.trim() || fallback;
+    }
+
+    function contactText(name, phone) {
+      const hasName = name.trim();
+      const hasPhone = phone.trim();
+      if (!hasName && !hasPhone) return "未登録";
+      return `${hasName || "名前未登録"} ${hasPhone || "電話番号未登録"}`;
+    }
+
+    function setButtonCall(button, phone, label) {
+      const clean = cleanPhone(phone);
+      if (clean) {
+        button.href = `tel:${clean}`;
+        button.removeAttribute("aria-disabled");
+        button.textContent = label;
+      } else {
+        button.href = "#";
+        button.setAttribute("aria-disabled", "true");
+        button.textContent = `${label}（未登録）`;
+      }
+    }
+
+    function setMessage(text, isError = false) {
+      message.textContent = text;
+      message.classList.toggle("error", isError);
+      if (text) {
+        window.setTimeout(() => {
+          if (message.textContent === text) message.textContent = "";
+        }, 3500);
+      }
+    }
+
+    function render(data) {
+      displays.hospitalName.textContent = textOrEmpty(data.hospitalName);
+      displays.hospitalPhone.textContent = data.hospitalPhone.trim()
+        ? data.hospitalPhone
+        : "電話番号 未登録";
+      displays.dialysisDays.textContent = textOrEmpty(data.dialysisDays);
+      displays.contact1.textContent = contactText(data.contact1Name, data.contact1Phone);
+      displays.contact2.textContent = contactText(data.contact2Name, data.contact2Phone);
+      displays.memo.textContent = textOrEmpty(data.memo);
+
+      setButtonCall(buttons.callHospital, data.hospitalPhone, "病院に電話する");
+      setButtonCall(buttons.callFamily, data.contact1Phone || data.contact2Phone, "家族に電話する");
+
+      fields.forEach((field) => {
+        form.elements[field].value = data[field] || "";
+      });
+    }
+
+    function getFormData() {
+      return fields.reduce((data, field) => {
+        data[field] = form.elements[field].value.trim();
+        return data;
+      }, {});
+    }
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      textarea.remove();
+    }
+
+    function updateOnlineStatus() {
+      offlineMessage.classList.toggle("is-visible", !navigator.onLine);
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = getFormData();
+      saveData(data);
+      render(data);
+      setMessage("この端末に保存しました。");
+    });
+
+    buttons.copyHospital.addEventListener("click", async () => {
+      const data = loadData();
+      if (!data.hospitalPhone.trim()) {
+        setMessage("病院電話番号が未登録です。", true);
+        return;
+      }
+
+      try {
+        await copyText(data.hospitalPhone);
+        setMessage("病院番号をコピーしました。");
+      } catch {
+        setMessage("コピーできませんでした。番号を長押ししてコピーしてください。", true);
+      }
+    });
+
+    buttons.callHospital.addEventListener("click", (event) => {
+      if (buttons.callHospital.getAttribute("aria-disabled") === "true") {
+        event.preventDefault();
+        setMessage("病院電話番号が未登録です。", true);
+      }
+    });
+
+    buttons.callFamily.addEventListener("click", (event) => {
+      if (buttons.callFamily.getAttribute("aria-disabled") === "true") {
+        event.preventDefault();
+        setMessage("家族の電話番号が未登録です。", true);
+      }
+    });
+
+    buttons.showInfo.addEventListener("click", () => {
+      document.querySelector("#infoSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    buttons.clear.addEventListener("click", () => {
+      if (!confirm("この端末に保存した入力内容を消去しますか？")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      render({ ...defaults });
+      setMessage("入力内容を消去しました。");
+    });
+
+    window.addEventListener("online", updateOnlineStatus);
+    window.addEventListener("offline", updateOnlineStatus);
+
+    render(loadData());
+    updateOnlineStatus();
+
+    if ("serviceWorker" in navigator && ["http:", "https:"].includes(location.protocol)) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("service-worker.js").catch(() => {
+          setMessage("オフライン機能の準備に失敗しました。", true);
+        });
+      });
+    }
+  </script>
+</body>
+</html>

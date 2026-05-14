@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="透析連絡">
+  <rect width="512" height="512" rx="96" fill="#0b6bcb"/>
+  <rect x="82" y="112" width="348" height="288" rx="32" fill="#ffffff"/>
+  <path d="M256 176v160M176 256h160" fill="none" stroke="#b42318" stroke-width="44" stroke-linecap="round"/>
+  <path d="M154 382h204" fill="none" stroke="#0b6bcb" stroke-width="24" stroke-linecap="round"/>
+</svg>

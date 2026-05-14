@@ -1,0 +1,25 @@
+{
+  "name": "透析患者 災害時連絡アプリ",
+  "short_name": "透析連絡",
+  "description": "透析患者が災害時に病院、家族、171、web171へすぐアクセスできる端末内保存型PWAです。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#0b6bcb",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
