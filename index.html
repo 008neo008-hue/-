@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b6bcb">
+  <meta name="theme-color" content="#e97773">
   <meta name="description" content="透析患者が災害時に病院、家族、171、web171へすぐアクセスできる端末内保存型PWAです。">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -11,19 +11,23 @@
   <style>
     :root {
       color-scheme: light;
-      --bg: #ffffff;
-      --text: #17202a;
-      --muted: #5d6d7e;
-      --line: #d8dee6;
-      --primary: #0b6bcb;
-      --primary-dark: #084f95;
-      --danger: #b42318;
-      --danger-dark: #8f1d14;
-      --soft-blue: #eef6ff;
-      --soft-green: #edf8f1;
-      --soft-red: #fff3f1;
-      --soft-gray: #f6f8fa;
-      --focus: #f6c343;
+      --page: #fff7f2;
+      --surface: #ffffff;
+      --surface-soft: #fff1e9;
+      --text: #2f2525;
+      --muted: #756868;
+      --line: #efd8ce;
+      --coral: #e97773;
+      --coral-dark: #b94b47;
+      --rose: #d94c78;
+      --teal: #24706f;
+      --teal-dark: #185251;
+      --cream: #fff9ed;
+      --blue-soft: #edf8fb;
+      --green-soft: #edf8f1;
+      --red-soft: #fff0ee;
+      --focus: #ffd15c;
+      --shadow: 0 12px 28px rgba(129, 69, 54, 0.12);
     }
 
     * {
@@ -36,11 +40,11 @@
 
     body {
       margin: 0;
-      background: var(--bg);
+      background: var(--page);
       color: var(--text);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Meiryo", system-ui, sans-serif;
       font-size: 18px;
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     button,
@@ -53,68 +57,182 @@
       width: min(100%, 480px);
       min-height: 100vh;
       margin: 0 auto;
-      padding: 18px 16px max(28px, env(safe-area-inset-bottom));
+      padding: 16px 14px max(30px, env(safe-area-inset-bottom));
     }
 
-    header {
-      padding: 10px 0 16px;
+    .hero {
+      position: relative;
+      overflow: hidden;
+      margin: 0 -2px 16px;
+      padding: 22px 18px 20px;
+      border: 1px solid #f4c9ba;
+      border-radius: 26px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      right: 18px;
+      top: 18px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #e14f4b;
+      box-shadow:
+        0 0 0 12px #ffe9dc,
+        0 0 0 22px rgba(255, 233, 220, 0.52);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -18px;
+      bottom: 26px;
+      width: 150px;
+      height: 84px;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 30px 46px, #ffffff 0 30px, transparent 31px),
+        radial-gradient(circle at 72px 32px, #ffffff 0 38px, transparent 39px),
+        radial-gradient(circle at 116px 48px, #ffffff 0 30px, transparent 31px);
+      opacity: 0.95;
+    }
+
+    .app-mark {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 58px;
+      height: 58px;
+      margin-bottom: 14px;
+      border-radius: 18px;
+      background: var(--rose);
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 900;
+      box-shadow: 0 8px 18px rgba(217, 76, 120, 0.24);
+    }
+
+    .app-mark::before,
+    .app-mark::after {
+      content: "";
+      position: absolute;
+      background: #ffffff;
+    }
+
+    .app-mark::before {
+      right: 8px;
+      top: 8px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+    }
+
+    .app-mark::after {
+      left: 9px;
+      bottom: 9px;
+      width: 40px;
+      height: 19px;
+      border-radius: 999px 999px 8px 8px;
     }
 
     .eyebrow {
-      margin: 0 0 4px;
-      color: var(--danger);
-      font-size: 16px;
-      font-weight: 800;
+      position: relative;
+      z-index: 1;
+      margin: 0 0 6px;
+      color: var(--coral-dark);
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
     }
 
     h1 {
+      position: relative;
+      z-index: 1;
+      max-width: 260px;
       margin: 0;
-      font-size: 27px;
-      line-height: 1.25;
+      color: #332525;
+      font-family: "Yu Mincho", "Hiragino Mincho ProN", "Hiragino Sans", serif;
+      font-size: 31px;
+      font-weight: 700;
+      line-height: 1.28;
       letter-spacing: 0;
     }
 
     .note {
-      margin: 10px 0 0;
+      position: relative;
+      z-index: 1;
+      max-width: 300px;
+      margin: 12px 0 0;
       color: var(--muted);
-      font-size: 16px;
-      font-weight: 600;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .offline {
+      display: none;
+      margin: 0 0 14px;
+      padding: 12px 14px;
+      border: 1px solid #f4bbb2;
+      border-radius: 16px;
+      background: var(--red-soft);
+      color: var(--coral-dark);
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .offline.is-visible {
+      display: block;
+    }
+
+    .status-card,
+    .info-row,
+    .form-shell {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--surface);
+      box-shadow: 0 8px 22px rgba(129, 69, 54, 0.08);
     }
 
     .status-card {
-      margin: 8px 0 18px;
-      padding: 16px;
-      border: 2px solid var(--line);
-      border-radius: 8px;
-      background: var(--soft-blue);
+      margin: 0 0 16px;
+      padding: 17px;
     }
 
     .status-title {
-      margin: 0 0 8px;
-      font-size: 20px;
-      font-weight: 800;
+      display: inline-flex;
+      margin: 0 0 10px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--coral-dark);
+      font-size: 14px;
+      font-weight: 900;
     }
 
     .hospital-name {
       margin: 0;
-      font-size: 22px;
+      font-size: 23px;
       font-weight: 900;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
     }
 
     .hospital-tel {
-      margin: 4px 0 0;
-      font-size: 19px;
-      font-weight: 800;
-    }
-
-    .empty-text {
-      color: var(--muted);
-      font-weight: 800;
+      margin: 6px 0 0;
+      color: var(--teal-dark);
+      font-size: 20px;
+      font-weight: 900;
+      overflow-wrap: anywhere;
     }
 
     .button-grid {
       display: grid;
-      gap: 12px;
+      gap: 11px;
     }
 
     .action-button {
@@ -122,37 +240,37 @@
       align-items: center;
       justify-content: center;
       width: 100%;
-      min-height: 64px;
+      min-height: 66px;
       padding: 14px 16px;
-      border: 2px solid var(--primary-dark);
-      border-radius: 8px;
-      background: var(--primary);
+      border: 0;
+      border-radius: 20px;
+      background: var(--teal);
       color: #ffffff;
       text-align: center;
       text-decoration: none;
       font-size: 20px;
       font-weight: 900;
       line-height: 1.25;
-      box-shadow: 0 2px 0 var(--primary-dark);
+      box-shadow: 0 4px 0 var(--teal-dark);
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
     }
 
     .action-button.secondary {
-      background: #ffffff;
-      color: var(--primary-dark);
+      border: 2px solid #f0c4b7;
+      background: var(--cream);
+      color: #5c3d38;
+      box-shadow: 0 4px 0 #e8c4b7;
     }
 
     .action-button.emergency {
-      border-color: var(--danger-dark);
-      background: var(--danger);
-      box-shadow: 0 2px 0 var(--danger-dark);
+      background: var(--coral);
+      box-shadow: 0 4px 0 var(--coral-dark);
     }
 
     .action-button:disabled {
-      border-color: #aeb6bf;
-      background: #eef0f2;
-      color: #69737f;
+      background: #ebe3df;
+      color: #877d79;
       box-shadow: none;
       cursor: not-allowed;
     }
@@ -167,26 +285,36 @@
     .message {
       min-height: 28px;
       margin: 12px 0 0;
-      color: #1f6f43;
+      color: var(--teal-dark);
       font-size: 16px;
       font-weight: 900;
     }
 
     .message.error {
-      color: var(--danger);
+      color: var(--coral-dark);
     }
 
     .info-section,
     .form-section {
-      margin-top: 22px;
-      padding-top: 18px;
-      border-top: 2px solid var(--line);
+      margin-top: 24px;
     }
 
-    h2 {
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       margin: 0 0 12px;
+      color: #3a2c2b;
       font-size: 22px;
       line-height: 1.3;
+    }
+
+    .section-heading::before {
+      content: "";
+      width: 10px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--coral);
     }
 
     .info-list {
@@ -196,25 +324,26 @@
     }
 
     .info-row {
-      padding: 13px 14px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: var(--soft-gray);
+      padding: 14px 15px;
     }
 
     .info-label {
       display: block;
       color: var(--muted);
       font-size: 15px;
-      font-weight: 800;
+      font-weight: 900;
     }
 
     .info-value {
       display: block;
-      margin: 2px 0 0;
+      margin: 3px 0 0;
       font-size: 19px;
-      font-weight: 800;
+      font-weight: 900;
       overflow-wrap: anywhere;
+    }
+
+    .form-shell {
+      padding: 16px;
     }
 
     .form-grid {
@@ -225,24 +354,25 @@
     .field label {
       display: block;
       margin-bottom: 6px;
-      font-size: 17px;
+      color: #4c3937;
+      font-size: 16px;
       font-weight: 900;
     }
 
     .text-input,
     textarea {
       width: 100%;
-      min-height: 54px;
-      padding: 12px;
-      border: 2px solid #aeb6bf;
-      border-radius: 8px;
-      background: #ffffff;
+      min-height: 56px;
+      padding: 12px 13px;
+      border: 2px solid #e8c8bd;
+      border-radius: 16px;
+      background: #fffdfb;
       color: var(--text);
       font-size: 19px;
     }
 
     textarea {
-      min-height: 108px;
+      min-height: 112px;
       resize: vertical;
     }
 
@@ -253,28 +383,14 @@
     }
 
     .privacy {
-      margin-top: 18px;
+      margin: 18px 0 0;
       padding: 14px;
-      border-radius: 8px;
-      background: var(--soft-green);
-      color: #1f6f43;
-      font-size: 15px;
-      font-weight: 800;
-    }
-
-    .offline {
-      display: none;
-      margin: 0 0 14px;
-      padding: 12px 14px;
-      border-radius: 8px;
-      background: var(--soft-red);
-      color: var(--danger);
+      border: 1px solid #cfe7d7;
+      border-radius: 18px;
+      background: var(--green-soft);
+      color: #216444;
       font-size: 15px;
       font-weight: 900;
-    }
-
-    .offline.is-visible {
-      display: block;
     }
 
     @media (max-width: 360px) {
@@ -283,7 +399,7 @@
       }
 
       h1 {
-        font-size: 24px;
+        font-size: 27px;
       }
 
       .action-button {
@@ -294,9 +410,10 @@
 </head>
 <body>
   <main class="app">
-    <header>
-      <p class="eyebrow">災害時用</p>
-      <h1>透析患者<br>緊急連絡アプリ</h1>
+    <header class="hero">
+      <span class="app-mark" aria-hidden="true"></span>
+      <p class="eyebrow">災害時の透析連絡</p>
+      <h1>わたしの<br>透析連絡</h1>
       <p class="note">病院・家族・171・web171にすぐアクセスできます。</p>
     </header>
 
@@ -320,7 +437,7 @@
     <p class="message" id="message" role="status" aria-live="polite"></p>
 
     <section class="info-section" id="infoSection" aria-label="透析情報">
-      <h2>透析情報</h2>
+      <h2 class="section-heading">透析情報</h2>
       <dl class="info-list">
         <div class="info-row">
           <dt class="info-label">透析曜日</dt>
@@ -342,53 +459,55 @@
     </section>
 
     <section class="form-section" aria-label="連絡先編集">
-      <h2>連絡先を登録・変更</h2>
-      <form class="form-grid" id="settingsForm">
-        <div class="field">
-          <label for="hospitalName">かかりつけ透析病院名</label>
-          <input class="text-input" id="hospitalName" name="hospitalName" autocomplete="organization">
-        </div>
+      <h2 class="section-heading">連絡先を登録・変更</h2>
+      <div class="form-shell">
+        <form class="form-grid" id="settingsForm">
+          <div class="field">
+            <label for="hospitalName">かかりつけ透析病院名</label>
+            <input class="text-input" id="hospitalName" name="hospitalName" autocomplete="organization">
+          </div>
 
-        <div class="field">
-          <label for="hospitalPhone">病院電話番号</label>
-          <input class="text-input" id="hospitalPhone" name="hospitalPhone" inputmode="tel" autocomplete="tel">
-        </div>
+          <div class="field">
+            <label for="hospitalPhone">病院電話番号</label>
+            <input class="text-input" id="hospitalPhone" name="hospitalPhone" inputmode="tel" autocomplete="tel">
+          </div>
 
-        <div class="field">
-          <label for="contact1Name">緊急連絡先1 名前</label>
-          <input class="text-input" id="contact1Name" name="contact1Name" autocomplete="name">
-        </div>
+          <div class="field">
+            <label for="contact1Name">緊急連絡先1 名前</label>
+            <input class="text-input" id="contact1Name" name="contact1Name" autocomplete="name">
+          </div>
 
-        <div class="field">
-          <label for="contact1Phone">緊急連絡先1 電話番号</label>
-          <input class="text-input" id="contact1Phone" name="contact1Phone" inputmode="tel" autocomplete="tel">
-        </div>
+          <div class="field">
+            <label for="contact1Phone">緊急連絡先1 電話番号</label>
+            <input class="text-input" id="contact1Phone" name="contact1Phone" inputmode="tel" autocomplete="tel">
+          </div>
 
-        <div class="field">
-          <label for="contact2Name">緊急連絡先2 名前</label>
-          <input class="text-input" id="contact2Name" name="contact2Name" autocomplete="name">
-        </div>
+          <div class="field">
+            <label for="contact2Name">緊急連絡先2 名前</label>
+            <input class="text-input" id="contact2Name" name="contact2Name" autocomplete="name">
+          </div>
 
-        <div class="field">
-          <label for="contact2Phone">緊急連絡先2 電話番号</label>
-          <input class="text-input" id="contact2Phone" name="contact2Phone" inputmode="tel" autocomplete="tel">
-        </div>
+          <div class="field">
+            <label for="contact2Phone">緊急連絡先2 電話番号</label>
+            <input class="text-input" id="contact2Phone" name="contact2Phone" inputmode="tel" autocomplete="tel">
+          </div>
 
-        <div class="field">
-          <label for="dialysisDays">透析曜日</label>
-          <input class="text-input" id="dialysisDays" name="dialysisDays" placeholder="例：月・水・金">
-        </div>
+          <div class="field">
+            <label for="dialysisDays">透析曜日</label>
+            <input class="text-input" id="dialysisDays" name="dialysisDays" placeholder="例：月・水・金">
+          </div>
 
-        <div class="field">
-          <label for="memo">メモ欄</label>
-          <textarea id="memo" name="memo" placeholder="例：持ち物、薬、避難時の注意など"></textarea>
-        </div>
+          <div class="field">
+            <label for="memo">メモ欄</label>
+            <textarea id="memo" name="memo" placeholder="例：持ち物、薬、避難時の注意など"></textarea>
+          </div>
 
-        <div class="form-actions">
-          <button class="action-button" type="submit">この端末に保存する</button>
-          <button class="action-button secondary" id="clearButton" type="button">入力内容を消去</button>
-        </div>
-      </form>
+          <div class="form-actions">
+            <button class="action-button" type="submit">この端末に保存する</button>
+            <button class="action-button secondary" id="clearButton" type="button">入力内容を消去</button>
+          </div>
+        </form>
+      </div>
     </section>
 
     <p class="privacy">入力した個人情報はlocalStorageで端末内だけに保存します。外部サーバーには送信しません。</p>
@@ -396,8 +515,6 @@
 
   <script>
     const STORAGE_KEY = "dialysisDisasterContact.v1";
-    const WEB171_URL = "https://www.web171.jp/";
-
     const defaults = {
       hospitalName: "",
       hospitalPhone: "",

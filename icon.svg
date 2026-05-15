@@ -1,6 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="透析連絡">
-  <rect width="512" height="512" rx="96" fill="#0b6bcb"/>
-  <rect x="82" y="112" width="348" height="288" rx="32" fill="#ffffff"/>
-  <path d="M256 176v160M176 256h160" fill="none" stroke="#b42318" stroke-width="44" stroke-linecap="round"/>
-  <path d="M154 382h204" fill="none" stroke="#0b6bcb" stroke-width="24" stroke-linecap="round"/>
+  <rect width="512" height="512" rx="108" fill="#e97773"/>
+  <circle cx="352" cy="142" r="42" fill="#cf3f3a"/>
+  <path d="M126 316c0-43 35-78 78-78 13 0 26 3 37 9 18-33 53-55 94-55 60 0 108 49 108 108v92H126v-76Z" fill="#fff7f2"/>
+  <rect x="102" y="118" width="174" height="236" rx="34" fill="#ffffff"/>
+  <path d="M189 174v124M127 236h124" fill="none" stroke="#24706f" stroke-width="34" stroke-linecap="round"/>
+  <path d="M132 386h248" fill="none" stroke="#fff7f2" stroke-width="28" stroke-linecap="round"/>
 </svg>
