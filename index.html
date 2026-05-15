@@ -323,6 +323,14 @@
       margin: 0;
     }
 
+    .info-subtitle {
+      margin: 6px 0 0;
+      padding: 10px 4px 0;
+      color: var(--coral-dark);
+      font-size: 18px;
+      font-weight: 900;
+    }
+
     .info-row {
       padding: 14px 15px;
     }
@@ -349,6 +357,15 @@
     .form-grid {
       display: grid;
       gap: 14px;
+    }
+
+    .form-subtitle {
+      margin: 8px 0 0;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      color: var(--coral-dark);
+      font-size: 19px;
+      font-weight: 900;
     }
 
     .field label {
@@ -440,16 +457,57 @@
       <h2 class="section-heading">透析情報</h2>
       <dl class="info-list">
         <div class="info-row">
-          <dt class="info-label">透析曜日</dt>
-          <dd class="info-value" id="dialysisDaysDisplay">未登録</dd>
-        </div>
-        <div class="info-row">
           <dt class="info-label">緊急連絡先1</dt>
           <dd class="info-value" id="contact1Display">未登録</dd>
         </div>
         <div class="info-row">
           <dt class="info-label">緊急連絡先2</dt>
           <dd class="info-value" id="contact2Display">未登録</dd>
+        </div>
+        <dt class="info-subtitle">詳細な透析情報</dt>
+        <div class="info-row">
+          <dt class="info-label">透析導入日</dt>
+          <dd class="info-value" id="dialysisStartDateDisplay">未登録</dd>
+        </div>
+        <div class="info-row">
+          <dt class="info-label">治療方法</dt>
+          <dd class="info-value" id="treatmentMethodDisplay">未登録</dd>
+        </div>
+        <div class="info-row">
+          <dt class="info-label">透析曜日</dt>
+          <dd class="info-value" id="dialysisDaysDisplay">未登録</dd>
+        </div>
+        <div class="info-row">
+          <dt class="info-label">透析時間</dt>
+          <dd class="info-value" id="dialysisTimeDisplay">未登録</dd>
+        </div>
+        <div class="info-row">
+          <dt class="info-label">基礎体重（DW）</dt>
+          <dd class="info-value" id="dryWeightDisplay">未登録</dd>
+        </div>
+        <div class="info-row">
+          <dt class="info-label">血流量</dt>
+          <dd class="info-value" id="bloodFlowDisplay">未登録</dd>
+        </div>
+        <div class="info-row">
+          <dt class="info-label">ダイアライザ</dt>
+          <dd class="info-value" id="dialyzerDisplay">未登録</dd>
+        </div>
+        <div class="info-row">
+          <dt class="info-label">バスキュラーアクセス</dt>
+          <dd class="info-value" id="vascularAccessDisplay">未登録</dd>
+        </div>
+        <div class="info-row">
+          <dt class="info-label">抗凝固剤</dt>
+          <dd class="info-value" id="anticoagulantDisplay">未登録</dd>
+        </div>
+        <div class="info-row">
+          <dt class="info-label">感染症</dt>
+          <dd class="info-value" id="infectionInfoDisplay">未登録</dd>
+        </div>
+        <div class="info-row">
+          <dt class="info-label">アレルギー</dt>
+          <dd class="info-value" id="allergyInfoDisplay">未登録</dd>
         </div>
         <div class="info-row">
           <dt class="info-label">メモ</dt>
@@ -492,9 +550,61 @@
             <input class="text-input" id="contact2Phone" name="contact2Phone" inputmode="tel" autocomplete="tel">
           </div>
 
+          <p class="form-subtitle">詳細な透析情報</p>
+
+          <div class="field">
+            <label for="dialysisStartDate">透析導入日</label>
+            <input class="text-input" id="dialysisStartDate" name="dialysisStartDate" placeholder="例：2023年07月31日">
+          </div>
+
+          <div class="field">
+            <label for="treatmentMethod">治療方法</label>
+            <input class="text-input" id="treatmentMethod" name="treatmentMethod" placeholder="例：慢性維持透析濾過">
+          </div>
+
           <div class="field">
             <label for="dialysisDays">透析曜日</label>
             <input class="text-input" id="dialysisDays" name="dialysisDays" placeholder="例：月・水・金">
+          </div>
+
+          <div class="field">
+            <label for="dialysisTime">透析時間</label>
+            <input class="text-input" id="dialysisTime" name="dialysisTime" placeholder="例：4時間">
+          </div>
+
+          <div class="field">
+            <label for="dryWeight">基礎体重（DW）</label>
+            <input class="text-input" id="dryWeight" name="dryWeight" placeholder="例：67.5kg">
+          </div>
+
+          <div class="field">
+            <label for="bloodFlow">血流量</label>
+            <input class="text-input" id="bloodFlow" name="bloodFlow" placeholder="例：250ml/min">
+          </div>
+
+          <div class="field">
+            <label for="dialyzer">ダイアライザ</label>
+            <input class="text-input" id="dialyzer" name="dialyzer" placeholder="例：MFX-21S">
+          </div>
+
+          <div class="field">
+            <label for="vascularAccess">バスキュラーアクセス</label>
+            <input class="text-input" id="vascularAccess" name="vascularAccess" placeholder="例：（右）内シャント">
+          </div>
+
+          <div class="field">
+            <label for="anticoagulant">抗凝固剤</label>
+            <input class="text-input" id="anticoagulant" name="anticoagulant" placeholder="例：ヘパリン、ワンショット量など">
+          </div>
+
+          <div class="field">
+            <label for="infectionInfo">感染症</label>
+            <input class="text-input" id="infectionInfo" name="infectionInfo" placeholder="例：HBs抗原（-）、HCV抗体（-）">
+          </div>
+
+          <div class="field">
+            <label for="allergyInfo">アレルギー</label>
+            <input class="text-input" id="allergyInfo" name="allergyInfo" placeholder="例：なし、薬剤名など">
           </div>
 
           <div class="field">
@@ -522,7 +632,17 @@
       contact1Phone: "",
       contact2Name: "",
       contact2Phone: "",
+      dialysisStartDate: "",
+      treatmentMethod: "",
       dialysisDays: "",
+      dialysisTime: "",
+      dryWeight: "",
+      bloodFlow: "",
+      dialyzer: "",
+      vascularAccess: "",
+      anticoagulant: "",
+      infectionInfo: "",
+      allergyInfo: "",
       memo: ""
     };
 
@@ -534,7 +654,17 @@
     const displays = {
       hospitalName: document.querySelector("#hospitalNameDisplay"),
       hospitalPhone: document.querySelector("#hospitalPhoneDisplay"),
+      dialysisStartDate: document.querySelector("#dialysisStartDateDisplay"),
+      treatmentMethod: document.querySelector("#treatmentMethodDisplay"),
       dialysisDays: document.querySelector("#dialysisDaysDisplay"),
+      dialysisTime: document.querySelector("#dialysisTimeDisplay"),
+      dryWeight: document.querySelector("#dryWeightDisplay"),
+      bloodFlow: document.querySelector("#bloodFlowDisplay"),
+      dialyzer: document.querySelector("#dialyzerDisplay"),
+      vascularAccess: document.querySelector("#vascularAccessDisplay"),
+      anticoagulant: document.querySelector("#anticoagulantDisplay"),
+      infectionInfo: document.querySelector("#infectionInfoDisplay"),
+      allergyInfo: document.querySelector("#allergyInfoDisplay"),
       contact1: document.querySelector("#contact1Display"),
       contact2: document.querySelector("#contact2Display"),
       memo: document.querySelector("#memoDisplay")
@@ -604,7 +734,17 @@
       displays.hospitalPhone.textContent = data.hospitalPhone.trim()
         ? data.hospitalPhone
         : "電話番号 未登録";
+      displays.dialysisStartDate.textContent = textOrEmpty(data.dialysisStartDate);
+      displays.treatmentMethod.textContent = textOrEmpty(data.treatmentMethod);
       displays.dialysisDays.textContent = textOrEmpty(data.dialysisDays);
+      displays.dialysisTime.textContent = textOrEmpty(data.dialysisTime);
+      displays.dryWeight.textContent = textOrEmpty(data.dryWeight);
+      displays.bloodFlow.textContent = textOrEmpty(data.bloodFlow);
+      displays.dialyzer.textContent = textOrEmpty(data.dialyzer);
+      displays.vascularAccess.textContent = textOrEmpty(data.vascularAccess);
+      displays.anticoagulant.textContent = textOrEmpty(data.anticoagulant);
+      displays.infectionInfo.textContent = textOrEmpty(data.infectionInfo);
+      displays.allergyInfo.textContent = textOrEmpty(data.allergyInfo);
       displays.contact1.textContent = contactText(data.contact1Name, data.contact1Phone);
       displays.contact2.textContent = contactText(data.contact2Name, data.contact2Phone);
       displays.memo.textContent = textOrEmpty(data.memo);
